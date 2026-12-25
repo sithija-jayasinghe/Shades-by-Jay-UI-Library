@@ -1,6 +1,6 @@
 # 🎨 Shades By Jay - UI Component Library
 
-**Live Demo**: [https://shadesbyjay.site/](https://shadesbyjay.site/)
+**Live Demo**: [https://sithija-jayasinghe.github.io/Shades-by-Jay-UI-Library/](https://sithija-jayasinghe.github.io/Shades-by-Jay-UI-Library/)
 
 **Shades By Jay** is a modern, free, and open-source UI component library designed to accelerate web development. It offers a beautiful, hand-crafted collection of over 250+ responsive HTML, CSS, and JavaScript components that you can easily copy and paste into your own projects with a single click.
 
