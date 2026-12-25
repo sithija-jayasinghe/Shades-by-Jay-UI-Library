@@ -309,6 +309,11 @@ async function handleLogout() {
 
 // Handle OAuth login with proper error handling
 async function handleOAuthLogin(provider) {
+    if (!(await canReachDatabase())) {
+        showToast(DATABASE_UNAVAILABLE_MESSAGE, 'error');
+        return;
+    }
+
     try {
         const { error } = await window.supabaseClient.auth.signInWithOAuth({ 
             provider: provider,
@@ -424,7 +429,9 @@ async function handleEmailAuth(e) {
         
         // Provide user-friendly error messages
         let errorMessage = error.message;
-        if (error.message?.includes('Invalid login credentials')) {
+        if (isDatabaseUnavailable(error)) {
+            errorMessage = DATABASE_UNAVAILABLE_MESSAGE;
+        } else if (error.message?.includes('Invalid login credentials')) {
             errorMessage = 'Invalid email or password';
         } else if (error.message?.includes('Email not confirmed')) {
             errorMessage = 'Please confirm your email before logging in';

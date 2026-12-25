@@ -9,6 +9,28 @@ const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 // Storage key for auth tokens
 const AUTH_STORAGE_KEY = 'shades-by-jay-auth';
 
+// Shown when the database cannot be reached
+const DATABASE_UNAVAILABLE_MESSAGE = 'Accounts and submissions are unavailable right now. You can still browse and copy components.';
+
+// True when a request failed because the database is down, not because of what the user entered
+function isDatabaseUnavailable(error) {
+    return error?.name === 'AuthRetryableFetchError'
+        || /failed to fetch|load failed|networkerror/i.test(error?.message || '');
+}
+
+// Quick check before sending someone to a login page on the database's address
+async function canReachDatabase() {
+    try {
+        const response = await fetch(`${SUPABASE_URL}/auth/v1/health`, {
+            headers: { apikey: SUPABASE_KEY },
+            signal: AbortSignal.timeout(8000)
+        });
+        return response.ok;
+    } catch {
+        return false;
+    }
+}
+
 // Initialize Supabase Client
 if (typeof supabase === 'undefined') {
     console.error('Supabase SDK not loaded! Make sure to include the script tag in your HTML.');
