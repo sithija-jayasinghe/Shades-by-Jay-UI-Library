@@ -32,7 +32,7 @@ Shades-by-Jay-UI-Library/
 ├── assets/           # Images, SVGs, and brand assets
 ├── css/              # Modular stylesheets (auth, playground, core style)
 ├── js/               # Component logic, playground, and Supabase config
-├── admin/            # Secret admin dashboard
+├── admin/            # Admin dashboard (GitHub sign-in)
 ├── index.html        # Main landing page & component showcase
 ├── playground.html   # Live HTML/CSS interactive editor
 └── [Other HTML]      # Documentation, guidelines, terms, etc.
