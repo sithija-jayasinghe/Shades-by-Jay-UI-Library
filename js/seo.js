@@ -10,7 +10,7 @@ const SEO = {
         siteUrl: 'https://sithija-jayasinghe.github.io/Shades-by-Jay-UI-Library',
         defaultTitle: 'Shades By Jay - Free Open Source UI Components Library',
         defaultDescription: 'A beautiful collection of 250+ free, open-source UI components. Copy HTML/CSS with one click. Buttons, cards, loaders, switches, forms & templates. MIT License.',
-        defaultImage: 'https://sithija-jayasinghe.github.io/Shades-by-Jay-UI-Library/assets/og-image.png',
+        defaultImage: 'https://sithija-jayasinghe.github.io/Shades-by-Jay-UI-Library/assets/og-image.svg',
         twitterHandle: '@shadesbyjay',
         author: 'Sithija Harshana Jayasinghe',
         themeColor: '#8b5cf6',
