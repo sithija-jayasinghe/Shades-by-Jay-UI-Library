@@ -1,11 +1,11 @@
 # Robots.txt for Shades By Jay UI Library
-# https://shadesbyjay.site
+# https://sithija-jayasinghe.github.io/Shades-by-Jay-UI-Library
 
 User-agent: *
 Allow: /
 
 # Sitemap location
-Sitemap: https://shadesbyjay.site/sitemap.xml
+Sitemap: https://sithija-jayasinghe.github.io/Shades-by-Jay-UI-Library/sitemap.xml
 
 # Crawl-delay for polite crawling
 Crawl-delay: 1
