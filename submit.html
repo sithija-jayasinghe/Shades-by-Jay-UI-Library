@@ -319,7 +319,9 @@
                 
             } catch (err) {
                 console.error('Error:', err);
-                showToast('Error submitting component: ' + err.message, 'error');
+                showToast(isDatabaseUnavailable(err)
+                    ? DATABASE_UNAVAILABLE_MESSAGE
+                    : 'Error submitting component: ' + err.message, 'error');
                 submitBtn.disabled = false;
                 submitBtn.textContent = 'Submit Component';
             }
