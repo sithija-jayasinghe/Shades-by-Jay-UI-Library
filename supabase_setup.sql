@@ -140,3 +140,52 @@ with check ( auth.uid() = creator_id );
 create policy "Users can update their own templates" 
 on templates for update 
 using ( auth.uid() = creator_id );
+
+
+-- ============================================
+-- 5. Components Access Rules and Admins
+-- ============================================
+-- Visitors can read approved components and submit new ones for review.
+-- Only people listed in "admins" can see, approve, edit or delete submissions.
+
+create table if not exists admins (
+  user_id uuid primary key references auth.users on delete cascade
+);
+
+alter table admins enable row level security;
+alter table components enable row level security;
+
+-- Visitors have no way to change this table. Add an admin here in the SQL Editor:
+-- insert into admins (user_id) values ('<user id from Authentication > Users>');
+
+drop policy if exists "Users can see their own admin entry" on admins;
+drop policy if exists "Approved components are viewable by everyone" on components;
+drop policy if exists "Anyone can submit a pending component" on components;
+drop policy if exists "Admins can view all components" on components;
+drop policy if exists "Admins can update components" on components;
+drop policy if exists "Admins can delete components" on components;
+
+create policy "Users can see their own admin entry"
+on admins for select to authenticated
+using ( user_id = (select auth.uid()) );
+
+create policy "Approved components are viewable by everyone"
+on components for select
+using ( status = 'approved' );
+
+create policy "Anyone can submit a pending component"
+on components for insert
+with check ( status = 'pending' );
+
+create policy "Admins can view all components"
+on components for select to authenticated
+using ( exists (select 1 from admins where user_id = (select auth.uid())) );
+
+create policy "Admins can update components"
+on components for update to authenticated
+using ( exists (select 1 from admins where user_id = (select auth.uid())) )
+with check ( exists (select 1 from admins where user_id = (select auth.uid())) );
+
+create policy "Admins can delete components"
+on components for delete to authenticated
+using ( exists (select 1 from admins where user_id = (select auth.uid())) );
